@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - TechShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">🛒 TechShop</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+                <div id="auth-buttons">
+                    <button onclick="showLogin()" class="btn btn-outline">Login</button>
+                    <button onclick="showRegister()" class="btn btn-primary">Register</button>
+                </div>
+                <div id="user-info" style="display: none;">
+                    <span id="user-name"></span>
+                    <button onclick="logout()" class="btn btn-outline">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>All Products</h1>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302" alt="Laptop" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Gaming Laptop</h3>
+                    <p class="product-description">High-performance laptop with RTX 4070</p>
+                    <p class="product-price">$1299.99</p>
+                    <button class="btn btn-primary" onclick="addToCart(1)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1527814050087-3793815479db" alt="Mouse" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Wireless Mouse</h3>
+                    <p class="product-description">Ergonomic wireless mouse</p>
+                    <p class="product-price">$29.99</p>
+                    <button class="btn btn-primary" onclick="addToCart(2)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1541140532154-b024d705b90a" alt="Keyboard" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Mechanical Keyboard</h3>
+                    <p class="product-description">RGB mechanical keyboard</p>
+                    <p class="product-price">$89.99</p>
+                    <button class="btn btn-primary" onclick="addToCart(3)">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TechShop. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- Same modals as index.html -->
+    
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
+
+    <!-- Same modals as index.html -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModals()">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModals()">&times;</span>
+            <h2>Register</h2>
+            <form id="register-form">
+                <input type="text" id="register-name" placeholder="Full Name" required>
+                <input type="email" id="register-email" placeholder="Email" required>
+                <input type="password" id="register-password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

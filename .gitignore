@@ -1,0 +1,7 @@
+# Dependencies 
+node_modules/ 
+package-lock.json 
+.env 
+dist/ 
+build/ 
+.DS_Store 
